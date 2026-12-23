@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --page: #d5dedb;
+  --card: #eef1f0; /* same tone as the portrait's backdrop */
+  --ink: #17302c;
+  --muted: #50655f;
+  --line: #c6d1cd;
+  --link: #0b5f55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1a18;
+    --card: #182825;
+    --ink: #e8efed;
+    --muted: #a3b7b1;
+    --line: #30443f;
+    --link: #7fd1c3;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.0625rem/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+}
+
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 0 0 .25rem; font-size: 1.0625rem; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Business card */
+.home { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 1.5rem; }
+.card { display: grid; grid-template-columns: 2fr 3fr; width: 100%; max-width: 56rem; background: var(--card); border-radius: 10px; overflow: hidden; }
+.portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.details { padding: 2.5rem; align-self: center; }
+.role { margin: .5rem 0 1.75rem; color: var(--muted); }
+.contact { margin-bottom: 1.75rem; border-top: 1px solid var(--line); }
+.contact li { display: grid; grid-template-columns: 6rem 1fr; border-bottom: 1px solid var(--line); }
+.contact span { padding: .5rem 0; color: var(--muted); }
+.contact a { padding: .5rem 0; overflow-wrap: anywhere; }
+.hobbies { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.hobbies a { display: inline-block; padding: .25rem 0; }
+.more { margin: 1.5rem 0 0; font-size: .9375rem; }
+
+@media (max-width: 44rem) {
+  .home { padding: 0; place-items: start stretch; background: var(--card); }
+  .card { grid-template-columns: 1fr; border-radius: 0; }
+  .portrait { height: auto; }
+  .details { padding: 1.5rem; }
+}
+
+/* Presentation list */
+.list { max-width: 44rem; margin: 0 auto; padding: 3rem 1.5rem; }
+.list h1 { margin: 1rem 0 2rem; }
+.list section { padding: 1rem 0; border-top: 1px solid var(--line); }
+.list li { padding: .25rem 0; }

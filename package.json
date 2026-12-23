@@ -1,14 +1,10 @@
 {
   "name": "jussikinnula.github.io",
-  "version": "1.0.0",
-  "description": "Jussi Kinnula's GitHub page",
-  "main": "index.js",
-  "dependencies": {
-    "reveal.js": "^3.4.1"
-  },
-  "devDependencies": {},
+  "version": "2.0.0",
+  "private": true,
+  "description": "Jussi Kinnula's personal page and presentations",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "vendor": "node scripts/vendor.mjs"
   },
   "repository": {
     "type": "git",
@@ -16,8 +12,8 @@
   },
   "author": "Jussi Kinnula",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/jussikinnula/jussikinnula.github.io/issues"
-  },
-  "homepage": "https://github.com/jussikinnula/jussikinnula.github.io#readme"
+  "homepage": "https://jussikinnula.com",
+  "devDependencies": {
+    "reveal.js": "^6.0.2"
+  }
 }
